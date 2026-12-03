@@ -1,0 +1,12 @@
+{
+  "USER": {
+    "NOT_FOUND": "El usuario con ${id} no fue encontrado"
+  },
+  "ROLE": {
+    "NOT_FOUND": "El rol con {id} no fue encontrado",
+    "ALREADY_EXIST": "El rol ya existe"
+  },
+  "AUTH_STRATEGY": {
+    "INVALID_CREDENTIALS": "Credenciales inválidas"
+  }
+}
