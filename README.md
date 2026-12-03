@@ -1,163 +1,225 @@
 # Ferre App
 
-## Introduction
+Backend del sistema de gestión para ferreterías.
 
-As a software factory company we need to have a definition of the common practices, patterns, and standards of coding we will use for backend projects that have NestJS as the main tech stack.
-The main goal of this boilerplate is to provide a working setup of a NestJS project in order to optimize time whenever we start a new project.
+Ferre App nace sobre una base NestJS ya probada (autenticación, RBAC, repositorio genérico, migraciones, i18n, almacenamiento de archivos) con el objetivo de construir, de forma incremental y escalable, las funcionalidades que una ferretería necesita para operar: control de stock, búsqueda de artículos, balances y las funciones básicas del rubro.
 
-## Getting Started
+El **MVP** se concentra en el catálogo de artículos, el control de stock, la búsqueda y los balances. El resto de las funcionalidades (ventas, compras, clientes, presupuestos, listas de precios, multi-depósito, facturación, etc.) se incorpora en etapas posteriores sobre la misma base.
 
-The best strategy to get started will be to create a ZIP of this GitHub Repository.
+## Descripción
 
-We **strongly** suggest using VSCode to develop since we have configured [Dev Containers](https://code.visualstudio.com/docs/devcontainers/containers) in the project, allowing us to develop inside this container which includes several extensions already installed, and a dockerize solution that includes the application itself and a database.
-To use this Dev Container you will have to have the [VSCode extension](https://code.visualstudio.com/docs/devcontainers/containers) installed.
+El proyecto busca centralizar la operación diaria de una ferretería en una sola API:
 
-If you don't use VSCode then you should just use Docker to initialize the application with the DB.
+- **Control de stock** de artículos, con entradas, salidas, ajustes y alertas.
+- **Búsqueda de artículos** por nombre, código interno, código de barras, categoría y otros filtros.
+- **Balances e informes** de stock, ventas y movimientos.
+- **Funciones básicas del rubro**: ventas y caja, compras y proveedores, clientes, presupuestos, listas de precios y facturación.
 
-## Configuration
+La prioridad es que el sistema sea **escalable**: la base ya separa responsabilidades por módulos, centraliza entidades, estandariza respuestas y errores, y define convenciones claras para que cada funcionalidad nueva se agregue sin romper lo existente.
 
-### Prerequisites
-- Docker and Docker Compose installed on your machine
-- VSCode with the "Dev Containers" extension installed
-- Git installed on your machine
+## Alcance y etapas
 
-### Setup Steps
+### MVP (primera versión)
 
-1. **Clone the Repository**
+- Base existente: autenticación, usuarios, roles/permisos y archivos.
+- **Artículos**: catálogo con SKU, categoría, unidad de medida y precios.
+- **Inventario y stock**: existencias, stock mínimo, movimientos de entrada/salida/ajuste y alertas.
+- **Búsqueda de artículos**: por nombre, código interno, categoría y filtros combinados.
+- **Balances e informes**: stock valorizado y movimientos.
+
+### Siguientes etapas
+
+- **Ventas y caja**: ventas, medios de pago y cierre de caja.
+- **Compras y proveedores**: órdenes de compra, recepción de mercadería y cuentas con proveedores.
+- **Clientes y cuenta corriente**.
+- **Presupuestos**.
+- **Listas de precios**.
+- **Multi-depósito**: stock separado por sucursal o depósito.
+- **Facturación e IVA**.
+- **Códigos de barras** y lectores.
+- **Auditoría**: trazabilidad de operaciones sensibles.
+
+> El alcance del MVP es una propuesta inicial y puede ajustarse según las necesidades del negocio. Los ítems de “Siguientes etapas” no forman parte de la primera versión.
+
+## Visión funcional
+
+| Módulo | Descripción | Etapa | Estado |
+|--------|-------------|-------|--------|
+| Autenticación y usuarios | Login, refresh token, recuperación de contraseña, CRUD de usuarios | Base | Disponible |
+| Roles y permisos (RBAC) | Roles `Admin`/`User` y permisos por acción sobre cada modelo | Base | Disponible |
+| Archivos | Subida, listado y borrado de archivos con almacenamiento en AWS S3 | Base | Disponible |
+| Artículos | Catálogo de productos: SKU, categoría, unidad de medida y precios | MVP | Próximo |
+| Inventario y stock | Existencias, stock mínimo, movimientos (entrada/salida/ajuste) y alertas | MVP | Próximo |
+| Búsqueda de artículos | Búsqueda por nombre, código interno, categoría y filtros combinados | MVP | Próximo |
+| Balances e informes | Stock valorizado y movimientos | MVP | Próximo |
+| Ventas y caja | Ventas, medios de pago y cierre de caja | Siguiente etapa | Pendiente |
+| Compras y proveedores | Órdenes de compra, recepción de mercadería y cuentas con proveedores | Siguiente etapa | Pendiente |
+| Clientes | Datos de clientes y cuenta corriente | Siguiente etapa | Pendiente |
+| Presupuestos | Cotizaciones y presupuestos para clientes | Siguiente etapa | Pendiente |
+| Listas de precios | Precios diferenciados por lista o tipo de cliente | Siguiente etapa | Pendiente |
+| Multi-depósito | Stock separado por sucursal o depósito | Siguiente etapa | Pendiente |
+| Facturación e IVA | Comprobantes y cálculo de impuestos | Siguiente etapa | Pendiente |
+| Códigos de barras | Generación, lectura y búsqueda por código de barras | Siguiente etapa | Pendiente |
+| Auditoría | Registro de operaciones sensibles y trazabilidad de cambios | Siguiente etapa | Pendiente |
+
+> Los módulos marcados como “Próximo” o “Pendiente” forman parte del roadmap y todavía no están implementados. La base actual entrega la infraestructura y las convenciones para construirlos.
+
+## Stack
+
+- **NestJS 11** + **TypeScript** (Node ≥ 20)
+- **PostgreSQL 16** + **TypeORM**
+- **JWT** con Passport y **RBAC** por roles y permisos
+- **class-validator** / **class-transformer** para validación de DTOs
+- **Swagger** para documentación de la API
+- **Helmet** y **rate limiting** para seguridad
+- **Winston** para logging
+- **nestjs-i18n** (inglés/español)
+- **AWS S3** para almacenamiento de archivos
+- **Docker / Dev Containers** para el entorno de desarrollo
+- **Jest** para tests unitarios y e2e
+- **Husky**, **lint-staged**, **commitlint**, **ESLint** y **Prettier** para calidad de código
+
+## Estructura del proyecto
+
+```
+src/
+  models/<nombre>/         # módulos de negocio: controller, service, repository, dtos y tests
+  auth/                    # autenticación (excepción: no vive bajo models/)
+  entities/                # todas las entidades TypeORM, centralizadas
+  common/
+    guards/                # JwtAuthGuard, PermissionGuard y registro de permisos
+    filters/               # formato global de errores
+    decorators/            # @Serialize para dar forma a las respuestas
+    middlewares/           # logging de requests
+  config/database/         # datasource, migraciones y seeds
+  database/                # migraciones y seeds
+  i18n/{en,es}/            # todos los textos y mensajes traducidos
+  app.module.ts            # wiring global de módulos, guards y pipes
+  main.ts                  # bootstrap: Swagger, helmet, filtros, interceptores
+```
+
+Buenas prácticas de la base:
+
+- La lógica de negocio vive en `src/models/<nombre>/`.
+- Las entidades se centralizan en `src/entities/`, nunca dentro del módulo.
+- Los mensajes de usuario y de error se definen en `src/i18n/`; no se hardcodean.
+- Los repositorios extienden `PostgresGenericRepository`, que ya resuelve paginación, búsqueda, relaciones y CRUD básico.
+- Cada módulo nuevo requiere registrar sus permisos en `src/common/guards/permission.guard/permissions/`.
+
+Más detalle en [`src/models/CLAUDE.md`](src/models/CLAUDE.md) y [`CLAUDE.md`](CLAUDE.md).
+
+## Puesta en marcha
+
+### Requisitos
+
+- Docker y Docker Compose
+- VSCode con la extensión **Dev Containers** (recomendado)
+- Git
+- Node ≥ 20 si se trabaja sin contenedor
+
+### Pasos
+
+1. **Clonar el repositorio**
+
    ```bash
    git clone <repository-url>
    cd ferre-app
    ```
 
-2. **Environment Setup**
-   - Copy the `.env.example` file to `.env`
-   - Fill in the necessary environment variables in the `.env` file
+2. **Configurar variables de entorno**
 
-3. **Using Dev Container (Recommended)**
-   - Open the project in VSCode
-   - When prompted, click "Reopen in Container" or use the command palette (F1) and select "Dev Containers: Reopen in Container"
-   - Wait for the container to build and start
-   - The container will automatically install all dependencies and set up the development environment
-
-4. **Manual Setup (Alternative)**
-   If you prefer not to use Dev Containers:
    ```bash
-   # Install dependencies
-   yarn install
+   cp .env.example .env
+   ```
 
-   # Start the application and database using Docker Compose
+   Completar los valores en `.env`.
+
+3. **Levantar el entorno**
+
+   Con Dev Container (recomendado): abrir el proyecto en VSCode y ejecutar **Dev Containers: Reopen in Container**. El contenedor instala dependencias y deja la app y la base listas.
+
+   Sin Dev Container:
+
+   ```bash
+   yarn install
    docker-compose up -d
    ```
 
-5. **Database Setup**
-   ```bash
-   # Run database migrations
-   yarn migration:run
+4. **Preparar la base de datos**
 
-   # Seed the database (if needed)
+   ```bash
+   yarn migration:run
    yarn db:seed
    ```
 
-6. **Start the Application**
+5. **Iniciar la aplicación**
+
    ```bash
-   # Development mode
+   # Desarrollo (hot-reload)
    yarn start:dev
 
-   # Production mode
+   # Producción
    yarn build
    yarn start:prod
    ```
 
-The application will be available at `http://localhost:3000` (or the port specified in your environment variables).
+La API queda disponible en `http://localhost:${SERVER_PORT}` y la documentación Swagger en `http://localhost:${SERVER_PORT}/swagger`.
 
-### Available Scripts
-- `yarn start:dev` - Start the application in development mode with hot-reload
-- `yarn build` - Build the application
-- `yarn start:prod` - Start the application in production mode
-- `yarn test` - Run tests
-- `yarn lint` - Run linting
-- `yarn format` - Format code using Prettier
+## Scripts disponibles
 
-## Code Structure
+| Comando | Descripción |
+|---------|-------------|
+| `yarn start:dev` | Servidor en modo desarrollo con hot-reload |
+| `yarn build` | Compila la aplicación |
+| `yarn start:prod` | Ejecuta la build de producción |
+| `yarn test` | Tests unitarios |
+| `yarn test:e2e` | Tests end-to-end |
+| `yarn test:cov` | Tests con cobertura |
+| `yarn lint` | ESLint con `--fix` (sin warnings permitidos) |
+| `yarn format` | Formatea el código con Prettier |
+| `yarn migration:generate <nombre>` | Genera una migración a partir del diff de entidades |
+| `yarn migration:run` | Compila y ejecuta las migraciones pendientes |
+| `yarn db:seed` | Ejecuta los seeds de la base |
 
-The structure should be pretty intuitive:
+## Convenciones de desarrollo
 
-**Some important things to keep in mind.**
+- **Ramas**: `feature/`, `bugfix/`, `improvement/`, `prerelease/`, `release/` o `hotfix/` seguido de un nombre válido.
+- **Commits**: Conventional Commits (`feat`, `fix`, `refactor`, `test`, `docs`, `chore`, etc.).
+- **Tests**: unitarios junto al servicio (`<nombre>.service.spec.ts`); e2e en `test/`.
+- **Migraciones**: se generan y ejecutan sobre el datasource compilado, por eso los scripts ya incluyen el build.
+- **Pre-push**: corre `yarn test` y `yarn build`; un push puede fallar si alguno no pasa.
 
-- The models folder contains all the Business Logic of the application.
-- The database folder contains all the databases in the application with their implementation.
-- The entities folder contains all the entities of the system.
-- The common folder will have everything that will be re-used across the application.
+## Escalabilidad
 
-## Current Features
+La base está pensada para crecer por módulos:
 
-Here is a list of all the implemented features on this boilerplate
+- **Modularidad**: cada funcionalidad es un módulo independiente con controller, service, repository y DTOs.
+- **Contratos consistentes**: validación con DTOs, respuestas serializadas y errores con formato único.
+- **Persistencia controlada**: migraciones versionadas y repositorio genérico para no duplicar lógica de acceso a datos.
+- **Seguridad desde el inicio**: JWT, RBAC por permisos, rate limiting y headers seguros.
+- **Internacionalización**: todos los mensajes pasan por i18n, facilitando sumar idiomas.
+- **Almacenamiento desacoplado**: patrón Strategy para archivos (S3 hoy, otro proveedor mañana).
 
-- Authentication and Authorization:
-  Implemented with Roles and Permissions and the guard and passport strategy provided by NestJS.
-- User model example with a simple CRUD already implemented.
-- Generic repository implementation for a Postgres DB using TypeORM.
-- Logger working with a middleware to store not only errors but also what comes in and out of the application.
-- Dictionary.
-- Husky with rules when we are about to commit the code:
-  The rules are the following:
-  - Branching naming conventions.
-  - Commit messages conventions.
-  - Prettier ran through the code.
-  - Lint ran through the code.
+## Roadmap
 
-## Creating a New Model
+### Fase 1 — MVP
 
-The best way to initialize a new model is to use the NestJS CLI commands.
-Open a terminal in the root folder and use these commands to create an entire model:
+1. **Catálogo**: artículos, categorías, unidades de medida y precios.
+2. **Inventario**: existencias, movimientos de stock y alertas de stock mínimo.
+3. **Búsqueda**: artículos por nombre, código interno, categoría y filtros combinados.
+4. **Balances**: stock valorizado y movimientos.
 
-- `nest g module models/<your-model-name>`
-- `nest g service models/<your-model-name>`
-- `nest g controller models/<your-model-name>`
+### Fases siguientes
 
-With these commands, you will have everything but the repository file. Not only will they create the files for you, but also they will add the modules and dependencies required.
+5. **Ventas y caja**: ventas, medios de pago y cierre de caja.
+6. **Compras y proveedores**: órdenes de compra, recepción y cuentas con proveedores.
+7. **Clientes**: datos y cuenta corriente.
+8. **Presupuestos y listas de precios**.
+9. **Multi-depósito**: stock por sucursal o depósito.
+10. **Facturación e IVA**.
+11. **Códigos de barras** y lectores.
+12. **Auditoría**: trazabilidad de operaciones sensibles.
 
-Since we have a generic repository implementation the next thing that we need to do is more manual.
+## Licencia
 
-- Create a file named `<you-model-name>.repository.ts`
-- Add the `@Injectable()` decorator.
-- Extend the DB Generic Implementation.
-- In the constructor Inject the Repository and call the super function passing the repository to it.
-- Don't forget to add the relations that the entity is going to have at the top of the file.
-
-Here is an example
-
-```
-export type RoleRelations = 'permissions'[];
-@Injectable()
-export class RoleRepository extends PostgresGenericRepository<Role, CreateRoleDto, UpdateRoleDto, RoleRelations> {
-  constructor(
-    @InjectRepository(Role)
-    private readonly model: Repository<Role>,
-  ) {
-    super(model);
-  }
-}
-```
-
-- You are going to have to define DTOs for creating and updating the object.
-- Go to the module that you generated a couple of minutes ago and add the repository to the providers.
-
-That's it! You will now have everything you need to start coding on a new model.
-Remember, you already have the most common repository functions so there is no need to duplicate them!
-
-## Best Practices
-
-As mentioned above, the application has Husky which will prevent it from committing code that does not follow the standards set. These are the ones recommended by [typescript-eslint](https://typescript-eslint.io/rules/). And the ones configured in the `.prettierrc` file.
-
-## Current versions
-
-Whenever a new NestJS version comes we should update the boilerplate so that it does not get deprecated.
-
-The current version installed is **11.1.1**
-
-## Changelog
-
-- File Element Module: CRUD for documents and example implementation for AWS. Implements strategy pattern that will allow the developer to use different storage implementations.
-- Helmet: Set security-related HTTP headers.
-- Rate Limiting: Protect the application from brute force attacks.
+UNLICENSED — uso privado.
