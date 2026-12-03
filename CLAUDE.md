@@ -1,6 +1,6 @@
-# DBP Seed NestJS
+# Ferre App
 
-Company-wide NestJS backend boilerplate (Postgres + TypeORM + JWT/RBAC auth). New backend projects are cloned/zipped from this repo, so the conventions below are the standard to carry forward, not just this repo's own style.
+Ferre App backend (Postgres + TypeORM + JWT/RBAC auth). The conventions below are the standard for this repository.
 
 ## Commands
 

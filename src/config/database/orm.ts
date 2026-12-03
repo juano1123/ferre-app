@@ -9,7 +9,7 @@ const options: DataSourceOptions = {
   username: process.env.POSTGRES_USER,
   password: process.env.POSTGRES_PASSWORD,
   database: process.env.POSTGRES_DB,
-  logging: process.env.DBPREFIX != 'prod',
+  logging: process.env.APP_ENV != 'prod',
   entities: [__dirname + '/../../entities/*.entity{.ts,.js}'],
   migrations: [__dirname + '/../../database/migrations/*{.ts,.js}'],
   migrationsTableName: 'migrations',

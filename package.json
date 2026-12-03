@@ -1,7 +1,7 @@
 {
-  "name": "dbp-seed-nestjs",
+  "name": "ferre-app",
   "version": "0.1.0",
-  "description": "",
+  "description": "Ferre App backend",
   "author": "",
   "private": true,
   "license": "UNLICENSED",

@@ -1,8 +1,8 @@
 version: '3.9'
 
 services:
-  dbp-seed-nestjs:
-    container_name: dbp-seed-nestjs
+  ferre-app:
+    container_name: ferre-app
     build:
       context: .
       dockerfile: ./Dockerfile.local
@@ -14,11 +14,11 @@ services:
     env_file:
       - .env
     networks:
-      - dbp-network
+      - ferre-app-network
     depends_on:
-      - dbp-seed-database
-  dbp-seed-database:
-    container_name: dbp-seed-database
+      - ferre-app-database
+  ferre-app-database:
+    container_name: ferre-app-database
     image: 'postgres:16-alpine'
     ports:
       - '5555:5432'
@@ -28,8 +28,8 @@ services:
     env_file:
       - .env
     networks:
-      - dbp-network
+      - ferre-app-network
 
 networks:
-  dbp-network:
-    name: dbp-network
+  ferre-app-network:
+    name: ferre-app-network

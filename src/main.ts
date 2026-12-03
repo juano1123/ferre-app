@@ -12,7 +12,7 @@ async function bootstrap() {
   app.useGlobalInterceptors(new ClassSerializerInterceptor(app.get(Reflector)));
 
   const config = new DocumentBuilder()
-    .setTitle('DBP-NestJS-Boilerplate')
+    .setTitle('Ferre App')
     .setVersion('1.0')
     .addBearerAuth()
     .build();

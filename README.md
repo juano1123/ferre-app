@@ -1,4 +1,4 @@
-# DBP Seed Nestjs
+# Ferre App
 
 ## Introduction
 
@@ -26,7 +26,7 @@ If you don't use VSCode then you should just use Docker to initialize the applic
 1. **Clone the Repository**
    ```bash
    git clone <repository-url>
-   cd dbp-seed-nestjs
+   cd ferre-app
    ```
 
 2. **Environment Setup**
@@ -80,9 +80,7 @@ The application will be available at `http://localhost:3000` (or the port specif
 
 ## Code Structure
 
-The structure should be pretty intuitive but this is how the skeleton's project looks like:
-
-![image](https://github.com/dualboot-partners/dbp-seed-nestjs/assets/87488200/cbaa7ee8-9d46-4b6d-864f-0a5ce9a7f54a)
+The structure should be pretty intuitive:
 
 **Some important things to keep in mind.**
 
