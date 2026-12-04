@@ -32,6 +32,23 @@ export type I18nTranslations = {
             "ERROR_UPLOADING": string;
             "ERROR_DELETING": string;
         };
+        "CATEGORY": {
+            "NOT_FOUND": string;
+            "ALREADY_EXIST": string;
+            "HAS_CHILDREN": string;
+            "HAS_ARTICLES": string;
+            "CYCLE": string;
+        };
+        "ARTICLE": {
+            "NOT_FOUND": string;
+            "UNIQUE_SKU": string;
+            "INVALID_CATEGORY": string;
+        };
+        "STOCK_MOVEMENT": {
+            "ARTICLE_NOT_FOUND": string;
+            "INVALID_QUANTITY": string;
+            "INSUFFICIENT_STOCK": string;
+        };
         "SUCCESS": {
             "OK": string;
         };
