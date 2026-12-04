@@ -1,22 +1,6 @@
 version: '3.9'
 
 services:
-  ferre-app:
-    container_name: ferre-app
-    build:
-      context: .
-      dockerfile: ./Dockerfile.local
-    volumes:
-      - ./:/usr/src/app
-    ports:
-      - ${SERVER_PORT}:${SERVER_PORT}
-      - '9231:9229'
-    env_file:
-      - .env
-    networks:
-      - ferre-app-network
-    depends_on:
-      - ferre-app-database
   ferre-app-database:
     container_name: ferre-app-database
     image: 'postgres:16-alpine'
