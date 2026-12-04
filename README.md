@@ -115,7 +115,7 @@ Más detalle en [`src/models/CLAUDE.md`](src/models/CLAUDE.md) y [`CLAUDE.md`](C
 
 - Docker y Docker Compose
 - Git
-- Node ≥ 20 y pnpm ≥ 10 (podés activar pnpm con `corepack enable`)
+- Node ≥ 20 y pnpm ≥ 11 (podés activar pnpm con `corepack enable`)
 
 ### Pasos
 
