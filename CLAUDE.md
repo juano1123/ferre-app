@@ -6,11 +6,11 @@ Ferre App backend (Postgres + TypeORM + JWT/RBAC auth). The conventions below ar
 
 | Command | Description |
 |---------|-------------|
-| `yarn start:dev` | Dev server, watch mode |
-| `yarn lint` | ESLint `--fix --max-warnings=0` (zero warnings allowed) |
-| `yarn test` | Unit tests (Jest) |
-| `yarn test:e2e` | E2E tests |
-| `yarn migration:generate <name>` / `yarn migration:run` | Build first — see Gotchas |
+| `pnpm start:dev` | Dev server, watch mode |
+| `pnpm lint` | ESLint `--fix --max-warnings=0` (zero warnings allowed) |
+| `pnpm test` | Unit tests (Jest) |
+| `pnpm test:e2e` | E2E tests |
+| `pnpm migration:generate <name>` / `pnpm migration:run` | Build first — see Gotchas |
 
 Full script list: `package.json`.
 
@@ -48,12 +48,12 @@ src/
 ## Testing
 
 - Unit tests colocated as `<name>.service.spec.ts` next to the service. Convention: manual `Partial<Repository>` mocks via `jest.fn()`, including mocking `I18nService.translate`.
-- E2E tests live under `test/*.e2e-spec.ts`, separate Jest config (`test/jest-e2e.json`, `rootDir: .`), run via `yarn test:e2e`. Coverage there is currently minimal (root `/` route only) — don't assume a module already has e2e coverage.
+- E2E tests live under `test/*.e2e-spec.ts`, separate Jest config (`test/jest-e2e.json`, `rootDir: .`), run via `pnpm test:e2e`. Coverage there is currently minimal (root `/` route only) — don't assume a module already has e2e coverage.
 
 ## Gotchas
 
-- Migrations and `migration:run` operate on the **compiled** datasource (`dist/config/database/data.source.js`) — always `yarn build` first (the yarn scripts already do this).
+- Migrations and `migration:run` operate on the **compiled** datasource (`dist/config/database/data.source.js`) — always `pnpm build` first (the pnpm scripts already do this).
 - Two logging paths coexist: Winston (global bootstrap/filter logging) and `AppLogger`/`LoggerConfig` (a DI wrapper imported ad hoc into feature modules). Check which one a file already uses before adding logging.
 - Husky **enforces branch naming**: `^(feature|bugfix|improvement|prerelease|release|hotfix)/[a-zA-Z0-9._-]+$`, and commitlint restricts commit types to `ci|chore|docs|feat|fix|perf|refactor|revert|style|test` — non-conforming branch/commit is rejected.
-- `pre-push` runs `yarn test` then `yarn build` — a push can fail on either even if the commit succeeded.
-- `psql` is installed in the dev container image — to inspect the local dev DB directly: `psql "postgresql://$POSTGRES_USER:$POSTGRES_PASSWORD@$POSTGRES_HOST:$POSTGRES_PORT/$POSTGRES_DB"` (values come from `.env`). Local dev database only — never point this at a deployed environment.
+- `pre-push` runs `pnpm test` then `pnpm build` — a push can fail on either even if the commit succeeded.
+- To inspect the local dev DB, use `psql` if it is installed locally (`psql "postgresql://$POSTGRES_USER:$POSTGRES_PASSWORD@$POSTGRES_HOST:$POSTGRES_PORT/$POSTGRES_DB"`) or run it inside Docker: `docker exec -it ferre-app-database psql -U "$POSTGRES_USER" -d "$POSTGRES_DB"` (values come from `.env`). Local dev database only — never point this at a deployed environment.

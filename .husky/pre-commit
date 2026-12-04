@@ -20,5 +20,5 @@ npx pretty-quick --pattern "src/**/*.*(ts|json|html|scss)" --staged
 echo -e ">> Finish prettier-quick.\n=="
 
 echo -e "===\n>> Pre-Commit Hook: Run lint"
-yarn run lint
+pnpm run lint
 echo -e ">> Finish Run lint.\n=="

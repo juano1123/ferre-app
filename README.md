@@ -110,6 +110,7 @@ Reglas del stock:
 ## Stack
 
 - **NestJS 11** + **TypeScript** (Node ≥ 20)
+- **pnpm 11** como gestor de paquetes (vía Corepack)
 - **PostgreSQL 16** + **TypeORM**
 - **JWT** con Passport y **RBAC** por roles y permisos
 - **class-validator** / **class-transformer** para validación de DTOs
@@ -118,7 +119,7 @@ Reglas del stock:
 - **Winston** para logging
 - **nestjs-i18n** (inglés/español)
 - **AWS S3** para almacenamiento de archivos
-- **Docker / Dev Containers** para el entorno de desarrollo
+- **Docker / Docker Compose** para la base de datos local
 - **Jest** para tests unitarios y e2e
 - **Husky**, **lint-staged**, **commitlint**, **ESLint** y **Prettier** para calidad de código
 
@@ -156,9 +157,8 @@ Más detalle en [`src/models/CLAUDE.md`](src/models/CLAUDE.md) y [`CLAUDE.md`](C
 ### Requisitos
 
 - Docker y Docker Compose
-- VSCode con la extensión **Dev Containers** (recomendado)
 - Git
-- Node ≥ 20 si se trabaja sin contenedor
+- Node ≥ 20 y pnpm ≥ 11 (podés activar pnpm con `corepack enable`)
 
 ### Pasos
 
@@ -177,33 +177,35 @@ Más detalle en [`src/models/CLAUDE.md`](src/models/CLAUDE.md) y [`CLAUDE.md`](C
 
    Completar los valores en `.env`.
 
-3. **Levantar el entorno**
-
-   Con Dev Container (recomendado): abrir el proyecto en VSCode y ejecutar **Dev Containers: Reopen in Container**. El contenedor instala dependencias y deja la app y la base listas.
-
-   Sin Dev Container:
+3. **Levantar la base de datos**
 
    ```bash
-   yarn install
    docker-compose up -d
    ```
 
-4. **Preparar la base de datos**
+4. **Instalar dependencias**
 
    ```bash
-   yarn migration:run
-   yarn db:seed
+   corepack enable
+   pnpm install
    ```
 
-5. **Iniciar la aplicación**
+5. **Preparar la base de datos**
+
+   ```bash
+   pnpm migration:run
+   pnpm db:seed
+   ```
+
+6. **Iniciar la aplicación**
 
    ```bash
    # Desarrollo (hot-reload)
-   yarn start:dev
+   pnpm start:dev
 
    # Producción
-   yarn build
-   yarn start:prod
+   pnpm build
+   pnpm start:prod
    ```
 
 La API queda disponible en `http://localhost:${SERVER_PORT}` y la documentación Swagger en `http://localhost:${SERVER_PORT}/swagger`.
@@ -212,17 +214,17 @@ La API queda disponible en `http://localhost:${SERVER_PORT}` y la documentación
 
 | Comando | Descripción |
 |---------|-------------|
-| `yarn start:dev` | Servidor en modo desarrollo con hot-reload |
-| `yarn build` | Compila la aplicación |
-| `yarn start:prod` | Ejecuta la build de producción |
-| `yarn test` | Tests unitarios |
-| `yarn test:e2e` | Tests end-to-end |
-| `yarn test:cov` | Tests con cobertura |
-| `yarn lint` | ESLint con `--fix` (sin warnings permitidos) |
-| `yarn format` | Formatea el código con Prettier |
-| `yarn migration:generate <nombre>` | Genera una migración a partir del diff de entidades |
-| `yarn migration:run` | Compila y ejecuta las migraciones pendientes |
-| `yarn db:seed` | Ejecuta los seeds de la base |
+| `pnpm start:dev` | Servidor en modo desarrollo con hot-reload |
+| `pnpm build` | Compila la aplicación |
+| `pnpm start:prod` | Ejecuta la build de producción |
+| `pnpm test` | Tests unitarios |
+| `pnpm test:e2e` | Tests end-to-end |
+| `pnpm test:cov` | Tests con cobertura |
+| `pnpm lint` | ESLint con `--fix` (sin warnings permitidos) |
+| `pnpm format` | Formatea el código con Prettier |
+| `pnpm migration:generate <nombre>` | Genera una migración a partir del diff de entidades |
+| `pnpm migration:run` | Compila y ejecuta las migraciones pendientes |
+| `pnpm db:seed` | Ejecuta los seeds de la base |
 
 ## Convenciones de desarrollo
 
@@ -230,7 +232,7 @@ La API queda disponible en `http://localhost:${SERVER_PORT}` y la documentación
 - **Commits**: Conventional Commits (`feat`, `fix`, `refactor`, `test`, `docs`, `chore`, etc.).
 - **Tests**: unitarios junto al servicio (`<nombre>.service.spec.ts`); e2e en `test/`.
 - **Migraciones**: se generan y ejecutan sobre el datasource compilado, por eso los scripts ya incluyen el build.
-- **Pre-push**: corre `yarn test` y `yarn build`; un push puede fallar si alguno no pasa.
+- **Pre-push**: corre `pnpm test` y `pnpm build`; un push puede fallar si alguno no pasa.
 
 ## Escalabilidad
 

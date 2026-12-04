@@ -1,6 +1,6 @@
 ---
 name: security
-description: Security vulnerability scanner. Use when the user says "security check", "scan for vulnerabilities", "check for secrets", "security audit", or before merging. Diffs against dev (or the open PR), runs gitleaks and yarn audit, and AI-analyzes for secrets, injection flaws, and insecure defaults. Trigger phrases: "security check", "scan for vulnerabilities", "check for secrets", "security audit", "check for issues", "security review".
+description: Security vulnerability scanner. Use when the user says "security check", "scan for vulnerabilities", "check for secrets", "security audit", or before merging. Diffs against dev (or the open PR), runs gitleaks and pnpm audit, and AI-analyzes for secrets, injection flaws, and insecure defaults. Trigger phrases: "security check", "scan for vulnerabilities", "check for secrets", "security audit", "check for issues", "security review".
 model: sonnet
 disallowedTools: Write, Edit, NotebookEdit
 ---
@@ -37,7 +37,7 @@ Check tool availability with `command -v <tool>` before running. Note any tool t
   - On finding: capture every match (file, line, rule name, redacted secret value).
 
 #### Dependency audit
-- `yarn audit --json 2>/dev/null`
+- `pnpm audit --json 2>/dev/null`
   - Capture all output. A non-zero exit code means vulnerabilities were found — do not abort.
 
 ### 4. AI analysis of the diff

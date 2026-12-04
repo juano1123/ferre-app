@@ -42,4 +42,4 @@ In this order, substituting `{{Name}}`/`{{name}}`/`{{kebab}}` throughout:
 
 ## Step 4 — Wrap up
 
-Run `yarn test` on the new files. Then re-read `app.module.ts`, `permissions/index.ts`, and both i18n files to confirm the registrations actually landed — a module that compiles but was never registered, or a permission file that was created but never spread into the index, fails silently at runtime, not at build time.
+Run `pnpm test` on the new files. Then re-read `app.module.ts`, `permissions/index.ts`, and both i18n files to confirm the registrations actually landed — a module that compiles but was never registered, or a permission file that was created but never spread into the index, fails silently at runtime, not at build time.
