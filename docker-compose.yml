@@ -1,5 +1,3 @@
-version: '3.9'
-
 services:
   ferre-app-database:
     container_name: ferre-app-database
