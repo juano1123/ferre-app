@@ -25,6 +25,23 @@
     "ERROR_UPLOADING": "There was an error when uploading the files to the storage",
     "ERROR_DELETING": "There was an error when deleting the file in the storage"
   },
+  "CATEGORY": {
+    "NOT_FOUND": "Category with id {id} not found",
+    "ALREADY_EXIST": "Category already exists at this level",
+    "HAS_CHILDREN": "Category has subcategories and cannot be deleted",
+    "HAS_ARTICLES": "Category has articles and cannot be deleted",
+    "CYCLE": "Category hierarchy cannot contain cycles"
+  },
+  "ARTICLE": {
+    "NOT_FOUND": "Article with id {id} not found",
+    "UNIQUE_SKU": "SKU already exists",
+    "INVALID_CATEGORY": "Category does not exist"
+  },
+  "STOCK_MOVEMENT": {
+    "ARTICLE_NOT_FOUND": "Article with id {id} not found",
+    "INVALID_QUANTITY": "Invalid quantity for this movement type",
+    "INSUFFICIENT_STOCK": "Insufficient stock to perform this movement"
+  },
   "SUCCESS": {
     "OK": "OK"
   }

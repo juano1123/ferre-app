@@ -48,10 +48,11 @@ La prioridad es que el sistema sea **escalable**: la base ya separa responsabili
 | Autenticación y usuarios | Login, refresh token, recuperación de contraseña, CRUD de usuarios | Base | Disponible |
 | Roles y permisos (RBAC) | Roles `Admin`/`User` y permisos por acción sobre cada modelo | Base | Disponible |
 | Archivos | Subida, listado y borrado de archivos con almacenamiento en AWS S3 | Base | Disponible |
-| Artículos | Catálogo de productos: SKU, categoría, unidad de medida y precios | MVP | Próximo |
-| Inventario y stock | Existencias, stock mínimo, movimientos (entrada/salida/ajuste) y alertas | MVP | Próximo |
-| Búsqueda de artículos | Búsqueda por nombre, código interno, categoría y filtros combinados | MVP | Próximo |
-| Balances e informes | Stock valorizado y movimientos | MVP | Próximo |
+| Artículos | Catálogo de productos: SKU, categoría, unidad de medida y precios | MVP | Disponible |
+| Categorías | Categorías jerárquicas con categoría padre e hijos | MVP | Disponible |
+| Inventario y stock | Existencias, stock mínimo, movimientos (entrada/salida/ajuste) y alertas | MVP | Disponible |
+| Búsqueda de artículos | Búsqueda por nombre, SKU, descripción, categoría y filtros combinados | MVP | Disponible |
+| Balances e informes | Stock valorizado por artículo y por categoría, y listado de movimientos | MVP | Disponible |
 | Ventas y caja | Ventas, medios de pago y cierre de caja | Siguiente etapa | Pendiente |
 | Compras y proveedores | Órdenes de compra, recepción de mercadería y cuentas con proveedores | Siguiente etapa | Pendiente |
 | Clientes | Datos de clientes y cuenta corriente | Siguiente etapa | Pendiente |
@@ -63,6 +64,48 @@ La prioridad es que el sistema sea **escalable**: la base ya separa responsabili
 | Auditoría | Registro de operaciones sensibles y trazabilidad de cambios | Siguiente etapa | Pendiente |
 
 > Los módulos marcados como “Próximo” o “Pendiente” forman parte del roadmap y todavía no están implementados. La base actual entrega la infraestructura y las convenciones para construirlos.
+
+## API del MVP
+
+Todas las rutas requieren `Authorization: Bearer <accessToken>`. El rol `Admin` puede leer y escribir; el rol `User` solo puede leer catálogo, stock, balances y movimientos.
+
+### Categorías
+
+| Método | Ruta | Descripción |
+|--------|------|-------------|
+| `GET` | `/category` | Listado paginado con búsqueda por nombre o descripción |
+| `GET` | `/category/tree` | Árbol completo de categorías |
+| `GET` | `/category/:id` | Detalle de una categoría |
+| `POST` | `/category` | Crear categoría (opcionalmente con `parentId`) |
+| `PATCH` | `/category/:id` | Actualizar categoría |
+| `DELETE` | `/category/:id` | Borrado lógico; se rechaza si tiene subcategorías o artículos |
+
+### Artículos
+
+| Método | Ruta | Descripción |
+|--------|------|-------------|
+| `GET` | `/article` | Listado paginado con `search` (nombre, SKU o descripción) y `categoryId` |
+| `GET` | `/article/low-stock` | Artículos cuyo `currentStock` es menor o igual al `minStock` |
+| `GET` | `/article/stock-balance` | Stock valorizado total y agrupado por categoría |
+| `GET` | `/article/:id` | Detalle de un artículo |
+| `POST` | `/article` | Crear artículo; el SKU se normaliza a mayúsculas y el stock inicial es `0` |
+| `PATCH` | `/article/:id` | Actualizar artículo |
+| `DELETE` | `/article/:id` | Borrado lógico |
+
+### Movimientos de stock
+
+| Método | Ruta | Descripción |
+|--------|------|-------------|
+| `GET` | `/stock-movement` | Listado paginado filtrable por `articleId` y `type` |
+| `POST` | `/stock-movement` | Registrar `Entry`, `Exit` o `Adjustment` |
+
+Reglas del stock:
+
+- Las cantidades se guardan con hasta 3 decimales; los precios, con 2.
+- `Entry` suma stock, `Exit` resta y `Adjustment` aplica una cantidad positiva o negativa.
+- Una salida o un ajuste negativo no pueden dejar el stock por debajo de cero.
+- Los movimientos son inmutables: no se editan ni se borran; una corrección se registra como `Adjustment`.
+- El stock actual se mantiene denormalizado en `Article.currentStock` y se actualiza de forma transaccional junto con cada movimiento.
 
 ## Stack
 

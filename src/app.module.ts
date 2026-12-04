@@ -15,8 +15,11 @@ import { PermissionGuard } from './common/guards/permission.guard';
 import { LoggerMiddleware } from './common/middlewares/logger.middleware';
 import options from './config/database/orm';
 import { HealthCheckController } from './health-check.controller';
+import { ArticleModule } from './models/article/article.module';
+import { CategoryModule } from './models/category/category.module';
 import { FileElementModule } from './models/file-element/file-element.module';
 import { RoleModule } from './models/role/role.module';
+import { StockMovementModule } from './models/stock-movement/stock-movement.module';
 import { UserModule } from './models/user/user.module';
 
 @Module({
@@ -27,13 +30,16 @@ import { UserModule } from './models/user/user.module';
     ThrottlerModule.forRoot([
       {
         ttl: 60000,
-        limit: 10,
+        limit: Number(process.env.THROTTLE_LIMIT ?? 10),
       },
     ]),
     UserModule,
     AuthModule,
     RoleModule,
     FileElementModule,
+    CategoryModule,
+    ArticleModule,
+    StockMovementModule,
   ],
   controllers: [HealthCheckController],
   providers: [
